@@ -1,0 +1,865 @@
+@font-face {
+    font-family: one;
+    src: url(sf-pro-display_regular.woff2);
+  }
+  
+  @font-face {
+    font-family: two;
+    src: url(sf-pro-display_semibold.woff2);
+  }
+  
+  @font-face {
+    font-family: three;
+    src: url(sf-pro-text_bold.woff2);
+  }
+  
+  @font-face {
+    font-family: four;
+    src: url(sf-pro-text_regular.woff2);
+  }
+  
+  @font-face {
+    font-family: five;
+    src: url(sf-pro-text_semibold.woff2);
+  }
+  
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  html,
+  body {
+    width: 100%;
+    min-height: 100%;
+    font-family: four, Arial, sans-serif;
+    background: #ffffff;
+    color: #1d1d1f;
+  }
+  
+  body {
+    overflow-x: hidden;
+  }
+  
+  a {
+    color: inherit;
+  }
+  
+  /* ================= HEADER ================= */
+  
+  .site-header {
+    width: 100%;
+    height: 44px;
+    background: rgba(250, 250, 252, 0.92);
+    backdrop-filter: blur(18px);
+    position: sticky;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+  }
+  
+  .apple-nav {
+    width: 100%;
+    height: 44px;
+  }
+  
+  .nav-list {
+    max-width: 980px;
+    height: 44px;
+    margin: 0 auto;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .nav-logo a,
+  .nav-icon a,
+  .nav-link {
+    text-decoration: none;
+    color: #1d1d1f;
+    font-size: 12px;
+    font-family: four, Arial, sans-serif;
+    opacity: 0.86;
+    transition: opacity 0.2s ease;
+  }
+  
+  .nav-logo a,
+  .nav-icon a {
+    font-size: 15px;
+  }
+  
+  .nav-link:hover,
+  .nav-logo a:hover,
+  .nav-icon a:hover {
+    opacity: 1;
+  }
+  
+  .nav-item {
+    height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  
+  /* ================= MEGA MENU ================= */
+  
+  .mega-menu {
+    position: fixed;
+    top: 44px;
+    left: 0;
+    width: 100%;
+    background: #fafafa;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-8px);
+    transition: 0.25s ease;
+    z-index: 9998;
+  }
+  
+  .nav-item:hover .mega-menu,
+  .nav-item:focus-within .mega-menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+  
+  .mega-menu::after {
+    content: "";
+    position: fixed;
+    top: 390px;
+    left: 0;
+    width: 100%;
+    height: calc(100vh - 390px);
+    background: rgba(0, 0, 0, 0.22);
+    backdrop-filter: blur(14px);
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.25s ease;
+    pointer-events: none;
+  }
+  
+  .nav-item:hover .mega-menu::after,
+  .nav-item:focus-within .mega-menu::after {
+    opacity: 1;
+    visibility: visible;
+  }
+  
+  .mega-inner {
+    max-width: 980px;
+    min-height: 346px;
+    margin: 0 auto;
+    padding: 56px 0 44px;
+    display: grid;
+    grid-template-columns: 260px 170px 250px;
+    column-gap: 48px;
+    align-items: flex-start;
+  }
+  
+  .mega-inner.two-cols {
+    grid-template-columns: 280px 220px;
+  }
+  
+  .mega-col {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  
+  .mega-col p {
+    font-size: 12px;
+    color: #6e6e73;
+    margin-bottom: 5px;
+    font-family: four, Arial, sans-serif;
+  }
+  
+  .mega-col a {
+    text-decoration: none;
+    color: #1d1d1f;
+    font-size: 13px;
+    line-height: 1.15;
+    font-family: five, Arial, sans-serif;
+  }
+  
+  .big-col {
+    gap: 9px;
+  }
+  
+  .big-col > a {
+    font-size: 24px;
+    line-height: 1.16;
+    font-family: two, Arial, sans-serif;
+    letter-spacing: -0.4px;
+  }
+  
+  .small-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  
+  .small-links a {
+    font-size: 12px;
+  }
+  
+  /* ================= COMMON BUTTONS ================= */
+  
+  .btn-group {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 11px 22px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 17px;
+    line-height: 1;
+    font-family: four, Arial, sans-serif;
+  }
+  
+  .btn.small {
+    min-height: 36px;
+    padding: 9px 17px;
+    font-size: 14px;
+  }
+  
+  .btn.blue {
+    background: #0071e3;
+    color: #ffffff;
+    border: 1px solid #0071e3;
+  }
+  
+  .btn.outline {
+    color: #0071e3;
+    border: 1px solid #0071e3;
+    background: transparent;
+  }
+  
+  .btn.outline:hover {
+    color: #ffffff;
+    background: #0071e3;
+  }
+  
+  /* ================= HERO SECTIONS ================= */
+  
+  .hero {
+    width: 100%;
+    height: 692px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 12px solid #ffffff;
+    background-color: #f5f5f7;
+    background-repeat: no-repeat;
+    background-position: center top;
+  }
+  
+  .hero-copy {
+    width: 100%;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    text-align: center;
+    padding: 0 20px;
+  }
+  
+  .top-copy {
+    top: 54px;
+  }
+  
+  .hero-copy h1 {
+    font-family: two, Arial, sans-serif;
+    font-size: 56px;
+    line-height: 1.05;
+    letter-spacing: -1.8px;
+    color: #1d1d1f;
+    margin-bottom: 8px;
+  }
+  
+  .hero-copy p {
+    font-size: 28px;
+    line-height: 1.15;
+    color: #1d1d1f;
+    margin-bottom: 22px;
+  }
+  
+  .hero-mothers {
+    background-image: url("./pictures/hero_md26__frsax7b4q8i2_small_2x.jpg");
+    background-size: 1468px 1000px;
+    background-position: center top;
+  }
+  
+  .hero-iphone {
+    background-image: url("./pictures/hero_iphone_family__fuz5j2v5xx6y_small_2x.jpg");
+    background-size: 1415px 964px;
+    background-position: center top;
+  }
+  
+  .hero-watch {
+    background-image: url("https://www.apple.com/v/apple-watch-series-11/c/images/overview/product-viewer/product_landing_endframe__eaytrp6zz6c2_large.jpg");
+    background-size: 1468px 1000px;
+    background-position: center top;
+  }
+  
+  .watch-logo {
+    width: 300px;
+    max-width: 80%;
+    margin-bottom: 12px;
+  }
+  
+  /* ================= PROMO GRID ================= */
+  
+  .promo-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 0 12px 12px;
+    background: #ffffff;
+  }
+  
+  .promo-card {
+    height: 580px;
+    position: relative;
+    overflow: hidden;
+    background-color: #f5f5f7;
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-size: cover;
+  }
+  
+  .promo-copy {
+    width: 100%;
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 46px 32px 0;
+  }
+  
+  .promo-copy h2 {
+    font-family: two, Arial, sans-serif;
+    font-size: 40px;
+    line-height: 1.05;
+    letter-spacing: -0.8px;
+    color: #1d1d1f;
+  }
+  
+  .promo-copy p {
+    max-width: 430px;
+    margin: 8px auto 18px;
+    font-size: 21px;
+    line-height: 1.2;
+    color: #1d1d1f;
+  }
+  
+  .promo-logo {
+    width: 190px;
+    max-width: 80%;
+  }
+  
+  .business-logo {
+    width: 215px;
+    max-width: 80%;
+  }
+  
+  .ipad-logo {
+    width: 160px;
+    max-width: 80%;
+  }
+  
+  .trade-logo {
+    width: 185px;
+    max-width: 80%;
+  }
+  
+  .card-logo {
+    width: 125px;
+    max-width: 80%;
+  }
+  
+  .promo-pride {
+    background-image: url("./pictures/promo_apple_watch_pride__9efimjc2tteu_small_2x.jpg");
+  }
+  
+  .promo-macbook {
+    background-image: url("./pictures/promo_macbook_neo__ghopmquousii_small_2x.jpg");
+  }
+  
+  .promo-business {
+    background-image: url("./pictures/promo_apple_business__fi88n3dz0emq_small_2x.jpg");
+  }
+  
+  .promo-ipad {
+    background-image: url("./pictures/promo_ipad_air_m4__f9ie3h3pzr6m_small_2x.jpg");
+  }
+  
+  .promo-tradein {
+    background-image: url("./pictures/promo_iphone_tradein__bugw15ka691e_small_2x.jpg");
+  }
+  
+  .promo-card-apple {
+    background-image: url("./pictures/promo_apple_card__5cm7draujpey_small_2x.jpg");
+  }
+  
+  /* ================= ENTERTAINMENT SLIDER ================= */
+  
+  .entertainment {
+    width: 100%;
+    background: #ffffff;
+    overflow: hidden;
+    padding: 58px 0 36px;
+  }
+  
+  .entertainment h2 {
+    font-family: two, Arial, sans-serif;
+    font-size: 54px;
+    line-height: 1.05;
+    letter-spacing: -1.6px;
+    text-align: center;
+    margin-bottom: 34px;
+    color: #000000;
+  }
+  
+  .main-slider {
+    width: 100%;
+    overflow: hidden;
+  }
+  
+  .main-track {
+    display: flex;
+    width: max-content;
+    gap: 12px;
+    animation: mainSlide 38s linear infinite;
+  }
+  
+  .main-slider:hover .main-track,
+  .small-slider:hover .small-track {
+    animation-play-state: paused;
+  }
+  
+  .show-card {
+    flex: 0 0 1080px;
+    height: 520px;
+    position: relative;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+  }
+  
+  .show-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.58), transparent 48%);
+  }
+  
+  .show-one {
+    background-image: url("./pictures/Scrol-1.jpg");
+  }
+  
+  .show-two {
+    background-image: url("./pictures/scroll-2.jpg");
+  }
+  
+  .show-three {
+    background-image: url("./pictures/scrol-4.jpg");
+  }
+  
+  .show-four {
+    background-image: url("./pictures/scrol-5.jpg");
+  }
+  
+  .show-five {
+    background-image: url("./pictures/scrol-8.jpg");
+  }
+  
+  .show-info {
+    position: absolute;
+    left: 70px;
+    right: 40px;
+    bottom: 46px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    color: white;
+  }
+  
+  .stream-btn {
+    background: #ffffff;
+    color: #1d1d1f;
+    text-decoration: none;
+    padding: 13px 25px;
+    border-radius: 999px;
+    font-size: 16px;
+    white-space: nowrap;
+  }
+  
+  .show-info p {
+    font-size: 20px;
+    line-height: 1.2;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
+  }
+  
+  .slider-dots {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin: 22px 0 22px;
+  }
+  
+  .slider-dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #9b9b9b;
+  }
+  
+  .slider-dots .active-dot {
+    width: 28px;
+    border-radius: 999px;
+    background: #1d1d1f;
+  }
+  
+  /* Small slider */
+  
+  .small-slider {
+    width: 100%;
+    overflow: hidden;
+  }
+  
+  .small-track {
+    display: flex;
+    gap: 12px;
+    width: max-content;
+    animation: smallSlide 32s linear infinite;
+  }
+  
+  .small-card {
+    flex: 0 0 420px;
+    height: 236px;
+    position: relative;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    color: #ffffff;
+  }
+  
+  .small-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.55), transparent 55%);
+  }
+  
+  .small-card p {
+    position: absolute;
+    left: 24px;
+    bottom: 26px;
+    z-index: 2;
+    font-size: 15px;
+    font-family: five, Arial, sans-serif;
+  }
+  
+  .small-card a {
+    position: absolute;
+    right: 24px;
+    bottom: 18px;
+    z-index: 2;
+    background: #ffffff;
+    color: #1d1d1f;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+  }
+  
+  /* CSS-only automatic sliders */
+  @keyframes mainSlide {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-55%);
+    }
+  }
+  
+  @keyframes smallSlide {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  
+  /* ================= FOOTER ================= */
+  
+  .footer {
+    background: #f5f5f7;
+    color: #6e6e73;
+    font-size: 12px;
+    line-height: 1.35;
+  }
+  
+  .footer-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 18px 0 24px;
+  }
+  
+  .footer a {
+    color: #424245;
+    text-decoration: none;
+  }
+  
+  .footer a:hover {
+    text-decoration: underline;
+  }
+  
+  .footer-notes {
+    border-bottom: 1px solid #d2d2d7;
+    padding-bottom: 18px;
+  }
+  
+  .footer-notes p {
+    margin-bottom: 10px;
+  }
+  
+  .footer-columns {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 34px;
+    padding: 20px 0;
+  }
+  
+  .footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  
+  .footer-col h3 {
+    font-size: 12px;
+    color: #1d1d1f;
+    font-family: five, Arial, sans-serif;
+    margin-top: 8px;
+    margin-bottom: 2px;
+  }
+  
+  .footer-bottom {
+    border-top: 1px solid #d2d2d7;
+    padding-top: 14px;
+  }
+  
+  .footer-legal {
+    margin-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  
+  .footer-legal div {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  
+  /* ================= RESPONSIVE ================= */
+  
+  @media (max-width: 1100px) {
+    .nav-list {
+      max-width: 100%;
+      padding: 0 22px;
+      gap: 22px;
+      overflow-x: auto;
+      justify-content: flex-start;
+    }
+  
+    .mega-inner {
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+  
+    .hero {
+      height: 640px;
+    }
+  
+    .hero-mothers,
+    .hero-watch {
+      background-size: 1300px auto;
+    }
+  
+    .hero-iphone {
+      background-size: 1250px auto;
+    }
+  
+    .show-card {
+      flex-basis: 860px;
+      height: 470px;
+    }
+  }
+  
+  @media (max-width: 800px) {
+    .site-header,
+    .apple-nav,
+    .nav-list,
+    .nav-item {
+      height: 50px;
+    }
+  
+    .mega-menu {
+      top: 50px;
+    }
+  
+    .mega-inner {
+      min-height: auto;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      padding: 34px 24px;
+    }
+  
+    .mega-menu::after {
+      display: none;
+    }
+  
+    .hero {
+      height: 560px;
+    }
+  
+    .top-copy {
+      top: 34px;
+    }
+  
+    .hero-copy h1 {
+      font-size: 40px;
+      letter-spacing: -1px;
+    }
+  
+    .hero-copy p {
+      font-size: 21px;
+    }
+  
+    .hero-mothers,
+    .hero-watch {
+      background-size: 980px auto;
+    }
+  
+    .hero-iphone {
+      background-size: 950px auto;
+    }
+  
+    .promo-grid {
+      grid-template-columns: 1fr;
+    }
+  
+    .promo-card {
+      height: 560px;
+    }
+  
+    .entertainment h2 {
+      font-size: 38px;
+    }
+  
+    .show-card {
+      flex-basis: 76vw;
+      height: 430px;
+    }
+  
+    .show-info {
+      left: 24px;
+      right: 24px;
+      bottom: 24px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+  
+    .show-info p {
+      font-size: 16px;
+    }
+  
+    .small-card {
+      flex-basis: 300px;
+      height: 190px;
+    }
+  
+    .footer-inner {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  
+    .footer-columns {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  
+  @media (max-width: 520px) {
+    .nav-link {
+      font-size: 12px;
+    }
+  
+    .hero {
+      height: 500px;
+    }
+  
+    .hero-copy h1 {
+      font-size: 34px;
+    }
+  
+    .hero-copy p {
+      font-size: 18px;
+      margin-bottom: 14px;
+    }
+  
+    .btn {
+      min-height: 36px;
+      font-size: 14px;
+      padding: 9px 17px;
+    }
+  
+    .hero-mothers,
+    .hero-watch {
+      background-size: 820px auto;
+    }
+  
+    .hero-iphone {
+      background-size: 780px auto;
+    }
+  
+    .watch-logo {
+      width: 230px;
+    }
+  
+    .promo-card {
+      height: 510px;
+    }
+  
+    .promo-copy h2 {
+      font-size: 32px;
+    }
+  
+    .promo-copy p {
+      font-size: 18px;
+    }
+  
+    .footer-columns {
+      grid-template-columns: 1fr;
+    }
+  
+    .footer-legal {
+      flex-direction: column;
+    }
+  }
